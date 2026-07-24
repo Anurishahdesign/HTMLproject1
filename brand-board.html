@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Taal — Brand Board</title>
+<style>
+  :root{
+    --pink:#EC2B7A; --orange:#F59218; --saffron:#F4A62A;
+    --plum:#140F1B; --plum2:#211730; --gold:#E7B24C; --violet:#7B2FF7;
+    --ivory:#FBF6F2; --blush:#F7ECEC; --ink:#1a1420; --muted:#6c6377; --line:#e9e2ee;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  body{font-family:"Helvetica Neue",Arial,sans-serif; color:var(--ink); margin:0; background:#fff;
+    line-height:1.5; font-size:11px; width:1180px;}
+  .grad{background:linear-gradient(100deg,var(--pink),var(--orange)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .wrap{padding:0 46px 50px;}
+  .sec{margin-top:42px;}
+  .sec-label{font-size:10px; letter-spacing:.28em; text-transform:uppercase; color:var(--pink); font-weight:700; margin-bottom:14px;}
+  h2{font-size:22px; font-weight:800; letter-spacing:-.3px; margin:0 0 4px;}
+  .sub{color:var(--muted); font-size:12px; margin:0 0 16px;}
+
+  /* HERO */
+  .hero{background:radial-gradient(130% 100% at 18% 0%, #2c1f3c 0%, #17111f 55%, #0d0913 100%);
+    color:#fff; padding:52px 46px 44px; position:relative; overflow:hidden;}
+  .hero:after{content:""; position:absolute; right:-120px; top:-120px; width:420px; height:420px;
+    background:radial-gradient(circle, rgba(236,43,122,.4), transparent 60%);}
+  .hero:before{content:""; position:absolute; right:60px; bottom:-160px; width:380px; height:380px;
+    background:radial-gradient(circle, rgba(245,146,24,.28), transparent 62%);}
+  .brandlock{display:flex; align-items:center; gap:20px; position:relative; z-index:2;}
+  .logomark{width:78px; height:78px; flex:none;}
+  .wordmark{font-size:62px; font-weight:800; letter-spacing:-1.5px; line-height:1;}
+  .deva{font-size:15px; color:#c9bcd6; letter-spacing:2px; margin-top:8px;}
+  .hero .tag{font-size:20px; color:#f0e7f6; margin-top:22px; position:relative; z-index:2; font-weight:500;}
+  .hero .tag b{font-weight:800;}
+
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:22px;}
+  .three{display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px;}
+  .card{border:1px solid var(--line); border-radius:14px; padding:18px 20px; background:#fff;}
+  .card h3{margin:0 0 6px; font-size:13px; font-weight:700;}
+  .card p{margin:0; color:var(--muted); font-size:11px;}
+
+  /* logo meaning */
+  .meaningrow{display:flex; gap:26px; align-items:center;}
+  .markbox{width:150px;height:150px;border-radius:20px;display:flex;align-items:center;justify-content:center;flex:none;}
+
+  /* taglines */
+  .tagline{font-size:19px; font-weight:700; padding:14px 18px; border:1px solid var(--line); border-radius:11px; margin-bottom:0;}
+  .tagline.primary{background:var(--plum); color:#fff; border-color:var(--plum);}
+  .tagline small{display:block; font-size:11px; font-weight:500; color:var(--muted); margin-top:4px;}
+  .tagline.primary small{color:#c9bcd6;}
+
+  /* colors */
+  .swatches{display:grid; grid-template-columns:repeat(6,1fr); gap:12px;}
+  .sw{border-radius:12px; overflow:hidden; border:1px solid var(--line);}
+  .sw .chip{height:76px;}
+  .sw .lbl{padding:8px 10px;}
+  .sw .lbl b{display:block; font-size:11px;}
+  .sw .lbl span{font-size:9.5px; color:var(--muted); font-family:ui-monospace,Menlo,monospace;}
+  .gradbar{height:56px;border-radius:12px;background:linear-gradient(100deg,var(--pink),var(--saffron),var(--orange));
+    display:flex;align-items:center;padding:0 18px;color:#fff;font-weight:700;font-size:13px;}
+  .moods{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px;}
+  .mood{border-radius:14px;padding:20px;border:1px solid var(--line);}
+  .mood.dark{background:var(--plum);color:#fff;border-color:var(--plum);}
+  .mood.light{background:var(--ivory);}
+  .mood h4{margin:0 0 6px;font-size:13px;}
+  .mood p{margin:0;font-size:11px;opacity:.85;}
+  .mood.dark p{color:#d9cee4;}
+
+  /* type */
+  .typerow{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:12px;}
+  .typerow .role{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--pink);font-weight:700;margin-bottom:8px;}
+  .display-xl{font-size:44px;font-weight:800;letter-spacing:-1px;line-height:1;}
+  .display-serif{font-family:Georgia,'Times New Roman',serif;font-size:34px;font-style:italic;font-weight:600;letter-spacing:-.5px;}
+  .bodyspec{font-size:15px;line-height:1.5;}
+  .typemeta{font-size:10.5px;color:var(--muted);margin-top:8px;}
+
+  /* voice */
+  .vt{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .vt .col{border-radius:12px;padding:16px 18px;}
+  .vt .do{background:#eafaf0;border:1px solid #bfe9cf;}
+  .vt .dont{background:#fdeef0;border:1px solid #f5c9d1;}
+  .vt h4{margin:0 0 8px;font-size:12px;}
+  .vt ul{margin:0;padding-left:16px;} .vt li{margin:5px 0;font-size:11px;}
+  .do h4{color:#1a7a44;} .dont h4{color:#c02c48;}
+
+  /* motifs */
+  .icons{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;}
+  .icon{border:1px solid var(--line);border-radius:12px;padding:14px 8px;text-align:center;}
+  .icon .lbl{font-size:9.5px;color:var(--muted);margin-top:8px;}
+
+  /* app icon + ui */
+  .appicons{display:flex;gap:18px;align-items:center;}
+  .appicon{width:110px;height:110px;border-radius:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(20,15,27,.18);}
+  .btn{display:inline-block;background:linear-gradient(100deg,var(--pink),var(--orange));color:#fff;font-weight:800;
+    padding:15px 26px;border-radius:14px;font-size:15px;}
+  .pill{display:inline-block;border:1px solid rgba(236,43,122,.5);color:var(--pink);padding:7px 15px;border-radius:999px;font-size:12px;font-weight:700;}
+  .uichip{background:var(--plum);color:#fff;border-radius:16px;padding:16px 18px;display:inline-flex;gap:12px;align-items:center;font-size:12px;}
+  .dot{width:9px;height:9px;border-radius:50%;}
+  .foot{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);}
+</style>
+</head>
+<body>
+
+<!-- HERO / LOGO LOCKUP -->
+<div class="hero">
+  <div class="brandlock">
+    <svg class="logomark" viewBox="0 0 100 100" fill="none">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#EC2B7A"/><stop offset="1" stop-color="#F59218"/>
+        </linearGradient>
+      </defs>
+      <circle cx="50" cy="50" r="40" stroke="url(#g)" stroke-width="7"/>
+      <circle cx="50" cy="50" r="24" stroke="url(#g)" stroke-width="7" opacity="0.45"/>
+      <circle cx="50" cy="10" r="9" fill="url(#g)"/>
+    </svg>
+    <div>
+      <div class="wordmark grad">Taal</div>
+      <div class="deva">ताल · the beat everyone moves to</div>
+    </div>
+  </div>
+  <div class="tag">Get everyone <b>in&nbsp;sync.</b></div>
+</div>
+
+<div class="wrap">
+
+  <!-- LOGO MEANING -->
+  <div class="sec">
+    <div class="sec-label">01 · The mark</div>
+    <div class="meaningrow">
+      <div class="markbox" style="background:var(--plum);">
+        <svg width="96" height="96" viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="40" stroke="url(#g)" stroke-width="7"/>
+          <circle cx="50" cy="50" r="24" stroke="url(#g)" stroke-width="7" opacity="0.45"/>
+          <circle cx="50" cy="10" r="9" fill="url(#g)"/>
+        </svg>
+      </div>
+      <div style="flex:1">
+        <h2>The taal cycle</h2>
+        <p class="sub" style="max-width:640px">A rhythmic ring with the downbeat — the <em>sam</em> — marked at the top. One glyph, four meanings that are all true to the product: a <b>beat cycle</b> (rhythm), a <b>spotlight / stage</b> (performance), a <b>location pin</b> (formations), and a <b>circle of people</b> (the group). It reads clean at 16px as an app icon and scales to a projection. Always rendered in the Sangeet gradient, or single-color white/plum.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAGLINE -->
+  <div class="sec">
+    <div class="sec-label">02 · Voice line</div>
+    <h2>Tagline</h2>
+    <p class="sub">Primary leads on the outcome (coordination). Alternates flex by surface.</p>
+    <div class="two">
+      <div class="tagline primary">Get everyone in sync.<small>Primary · the coordination promise</small></div>
+      <div class="tagline">Find your rhythm.<small>Evolves the original “find your move” · learner surfaces</small></div>
+      <div class="tagline">The whole party, in step.<small>Wedding / event surfaces</small></div>
+      <div class="tagline">5, 6, 7, 8 — together.<small>Playful / social · insider dance count</small></div>
+    </div>
+  </div>
+
+  <!-- COLOR -->
+  <div class="sec">
+    <div class="sec-label">03 · Color</div>
+    <h2>Color system</h2>
+    <p class="sub">The pink→saffron gradient stays the signature (already recognized). Around it: a premium plum base and a warm ivory for elegance.</p>
+    <div class="gradbar">Sangeet gradient — #EC2B7A → #F4A62A → #F59218 · the hero asset (buttons, logo, key moments)</div>
+    <div class="swatches" style="margin-top:12px">
+      <div class="sw"><div class="chip" style="background:#EC2B7A"></div><div class="lbl"><b>Rani Pink</b><span>#EC2B7A</span></div></div>
+      <div class="sw"><div class="chip" style="background:#F59218"></div><div class="lbl"><b>Saffron</b><span>#F59218</span></div></div>
+      <div class="sw"><div class="chip" style="background:#140F1B"></div><div class="lbl"><b>Stage Plum</b><span>#140F1B</span></div></div>
+      <div class="sw"><div class="chip" style="background:#E7B24C"></div><div class="lbl"><b>Marigold Gold</b><span>#E7B24C</span></div></div>
+      <div class="sw"><div class="chip" style="background:#7B2FF7"></div><div class="lbl"><b>AI Violet</b><span>#7B2FF7</span></div></div>
+      <div class="sw"><div class="chip" style="background:#FBF6F2;border-bottom:1px solid #eee"></div><div class="lbl"><b>Ivory</b><span>#FBF6F2</span></div></div>
+    </div>
+    <div class="moods">
+      <div class="mood dark">
+        <h4>⚡ Energy mood — app &amp; practice</h4>
+        <p>Plum base + neon gradient. The everyday dancing surfaces: high-energy, nightlife, dance-floor. This is where the original brand lived.</p>
+      </div>
+      <div class="mood light">
+        <h4>💍 Elegant mood — weddings &amp; premium</h4>
+        <p>Ivory + gold + a touch of gradient. For the wedding/event and pricing surfaces where it needs to feel worth $99–149. One system, two moods.</p>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:12px;font-size:10.5px">Semantic (progress dashboard): <b style="color:#1a7a44">● ready</b> #23A65A · <b style="color:#B8860B">● behind</b> #E7B24C · <b style="color:#c02c48">● not started</b> #E5484D · <b style="color:#7B2FF7">● AI-generated</b> violet.</p>
+  </div>
+
+  <!-- TYPOGRAPHY -->
+  <div class="sec">
+    <div class="sec-label">04 · Type</div>
+    <h2>Typography</h2>
+    <p class="sub">A confident geometric display for energy, a clean neutral body for clarity, and an italic serif reserved for emotional wedding moments.</p>
+    <div class="typerow">
+      <div class="role">Display — headlines, logo</div>
+      <div class="display-xl grad">Master the whole show.</div>
+      <div class="typemeta">Intended: <b>Clash Display / Space Grotesk</b> (bold, geometric, a little character). Tight tracking, heavy weight.</div>
+    </div>
+    <div class="two">
+      <div class="typerow">
+        <div class="role">Body — UI &amp; content</div>
+        <div class="bodyspec">Slow it down, mirror it, loop the hard part. Everyone practices their part; you see who’s ready.</div>
+        <div class="typemeta">Intended: <b>Inter</b>. Neutral, legible at small sizes, great on mobile.</div>
+      </div>
+      <div class="typerow">
+        <div class="role">Accent — emotional / wedding</div>
+        <div class="display-serif grad">their first dance.</div>
+        <div class="typemeta">Intended: <b>Fraunces</b> italic. Used sparingly for warmth on wedding surfaces.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VOICE -->
+  <div class="sec">
+    <div class="sec-label">05 · Voice &amp; tone</div>
+    <h2>Sound like a coach, not a critic</h2>
+    <p class="sub">Warm, hype, inclusive. We cheer the uncle with two left feet as loudly as the trained cousin. A little Hinglish sparkle — never a caricature.</p>
+    <div class="vt">
+      <div class="col do">
+        <h4>✓ Do</h4>
+        <ul>
+          <li>“Let’s take it from the top.” — encouraging, in-the-room</li>
+          <li>“You’re 80% there — nail the chorus and you’re set.”</li>
+          <li>Light insider language: “5-6-7-8”, “from the sam”, “nach le”</li>
+          <li>Celebrate progress, not perfection</li>
+          <li>Short, confident, human</li>
+        </ul>
+      </div>
+      <div class="col dont">
+        <h4>✕ Don’t</h4>
+        <ul>
+          <li>Cold or clinical: “Upload media to begin session.”</li>
+          <li>Shame slow learners: “You’re behind the group.”</li>
+          <li>Overload Hindi/Bollywood clichés or exclaim-everything!!!</li>
+          <li>Tech-bro hype: “AI-powered synergy engine.”</li>
+          <li>Corporate stiffness — this is a party, not a SaaS demo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOTIFS -->
+  <div class="sec">
+    <div class="sec-label">06 · Motifs &amp; icons</div>
+    <h2>Visual language</h2>
+    <p class="sub">Geometric, derived from the mark. Beat-dots, counts, and formation dots recur across the product.</p>
+    <div class="icons">
+      <div class="icon">
+        <svg width="42" height="42" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="34" stroke="url(#g)" stroke-width="8"/><circle cx="50" cy="16" r="8" fill="url(#g)"/></svg>
+        <div class="lbl">Beat cycle</div>
+      </div>
+      <div class="icon">
+        <svg width="42" height="42" viewBox="0 0 100 100"><g fill="url(#g)"><circle cx="20" cy="30" r="7"/><circle cx="50" cy="30" r="7"/><circle cx="80" cy="30" r="7"/><circle cx="35" cy="66" r="7"/><circle cx="65" cy="66" r="7"/></g></svg>
+        <div class="lbl">Formation dots</div>
+      </div>
+      <div class="icon">
+        <svg width="42" height="42" viewBox="0 0 100 100"><g stroke="url(#g)" stroke-width="8" stroke-linecap="round"><line x1="20" y1="35" x2="80" y2="35"/><line x1="20" y1="55" x2="60" y2="55"/><line x1="20" y1="75" x2="70" y2="75"/></g></svg>
+        <div class="lbl">5-6-7-8 counts</div>
+      </div>
+      <div class="icon">
+        <svg width="42" height="42" viewBox="0 0 100 100" fill="none"><path d="M50 84C30 66 20 52 20 38a30 30 0 0 1 60 0c0 14-10 28-30 46Z" stroke="url(#g)" stroke-width="8"/><circle cx="50" cy="38" r="9" fill="url(#g)"/></svg>
+        <div class="lbl">Stage / pin</div>
+      </div>
+      <div class="icon">
+        <svg width="42" height="42" viewBox="0 0 100 100" fill="none"><rect x="18" y="18" width="30" height="64" rx="6" stroke="url(#g)" stroke-width="8"/><rect x="54" y="18" width="30" height="64" rx="6" stroke="url(#g)" stroke-width="8" opacity="0.5" transform="scale(-1,1) translate(-102,0)"/></svg>
+        <div class="lbl">Mirror mode</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP ICON + UI -->
+  <div class="sec">
+    <div class="sec-label">07 · In context</div>
+    <h2>App icon &amp; UI moments</h2>
+    <div class="appicons" style="margin-bottom:20px">
+      <div class="appicon" style="background:var(--plum)">
+        <svg width="70" height="70" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="40" stroke="url(#g)" stroke-width="8"/><circle cx="50" cy="50" r="23" stroke="url(#g)" stroke-width="8" opacity="0.45"/><circle cx="50" cy="10" r="9" fill="url(#g)"/></svg>
+      </div>
+      <div class="appicon" style="background:linear-gradient(135deg,#EC2B7A,#F59218)">
+        <svg width="70" height="70" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="40" stroke="#fff" stroke-width="8"/><circle cx="50" cy="50" r="23" stroke="#fff" stroke-width="8" opacity="0.5"/><circle cx="50" cy="10" r="9" fill="#fff"/></svg>
+      </div>
+      <div class="appicon" style="background:var(--ivory)">
+        <svg width="70" height="70" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="40" stroke="url(#g)" stroke-width="8"/><circle cx="50" cy="50" r="23" stroke="url(#g)" stroke-width="8" opacity="0.45"/><circle cx="50" cy="10" r="9" fill="url(#g)"/></svg>
+      </div>
+      <div style="font-size:11px;color:var(--muted);max-width:220px">Plum, gradient, and ivory icon variants — same mark, works on any home screen.</div>
+    </div>
+    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+      <span class="btn">Get everyone ready →</span>
+      <span class="pill">● 18 days to the sangeet</span>
+      <span class="uichip"><span class="dot" style="background:#23A65A"></span> Priya · ready &nbsp;<span class="dot" style="background:#E7B24C"></span> Ravi · 60% &nbsp;<span class="dot" style="background:#E5484D"></span> Kids · not started</span>
+    </div>
+  </div>
+
+  <div class="foot">Taal — Brand board · working draft, July 2026 · “Taal” is a placeholder name. Gradient, mark, and type direction are proposals to react to. Fonts named are intended licences (Clash Display, Space Grotesk, Inter, Fraunces), approximated here with system fonts.</div>
+</div>
+</body>
+</html>
