@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Taal — Product Brief</title>
+<style>
+  :root{
+    --ink:#16131a; --muted:#5c5566; --line:#e7e2ec;
+    --pink:#ec2b7a; --orange:#f59218; --violet:#7b2ff7;
+    --soft:#faf7fc; --chip:#f3eef8;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  body{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); margin:0; line-height:1.5; font-size:10.3pt;
+  }
+  @page{ size:A4; margin:15mm 14mm 16mm; }
+  h1,h2,h3{line-height:1.15; margin:0;}
+  .grad{
+    background:linear-gradient(100deg,var(--pink),var(--orange));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  /* Cover */
+  .cover{
+    background:radial-gradient(120% 90% at 20% 0%, #241a2e 0%, #140f1b 55%, #0d0913 100%);
+    color:#fff; border-radius:16px; padding:40px 38px 34px; margin-bottom:26px;
+    position:relative; overflow:hidden;
+  }
+  .cover:after{content:""; position:absolute; right:-80px; top:-80px; width:280px; height:280px;
+    background:radial-gradient(circle, rgba(236,43,122,.35), transparent 62%); }
+  .cover .kicker{font-size:9pt; letter-spacing:.22em; text-transform:uppercase; color:#c9bcd6; margin-bottom:16px;}
+  .cover h1{font-size:42pt; font-weight:800; letter-spacing:-.5px;}
+  .cover .sub{font-size:13pt; color:#e5dced; margin-top:10px; max-width:70%;}
+  .cover .meta{margin-top:22px; font-size:8.6pt; color:#b7a9c6; display:flex; gap:26px;}
+  .cover .meta b{color:#fff; font-weight:600;}
+  .pill{display:inline-block; border:1px solid rgba(236,43,122,.5); color:#ff8fbf;
+    padding:5px 13px; border-radius:999px; font-size:8.6pt; font-weight:600; margin-bottom:6px;}
+
+  section{margin:0 0 20px;}
+  .sec-h{display:flex; align-items:baseline; gap:10px; margin:26px 0 12px; padding-bottom:7px; border-bottom:2px solid var(--line);}
+  .sec-h .n{font-size:10pt; font-weight:800; color:var(--pink);}
+  .sec-h h2{font-size:15.5pt; font-weight:800; letter-spacing:-.2px;}
+  h3{font-size:11pt; font-weight:700; margin:14px 0 5px;}
+  p{margin:7px 0;}
+  .lead{font-size:11pt; color:var(--ink);}
+  .muted{color:var(--muted);}
+  strong{font-weight:700;}
+  ul{margin:6px 0; padding-left:17px;}
+  li{margin:3px 0;}
+
+  table{width:100%; border-collapse:collapse; margin:9px 0; font-size:9pt;}
+  th,td{text-align:left; padding:6px 9px; border-bottom:1px solid var(--line); vertical-align:top;}
+  th{background:var(--chip); font-weight:700; font-size:8.4pt; text-transform:uppercase; letter-spacing:.04em; color:#4a4353;}
+  tr:nth-child(even) td{background:var(--soft);}
+
+  .cards{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0;}
+  .card{border:1px solid var(--line); border-radius:11px; padding:12px 14px; background:#fff;}
+  .card h4{margin:0 0 4px; font-size:10pt; font-weight:700;}
+  .card p{margin:0; font-size:9pt; color:var(--muted);}
+
+  .callout{border-left:3px solid var(--pink); background:var(--soft); padding:10px 14px; border-radius:0 9px 9px 0; margin:10px 0;}
+  .callout b{color:var(--pink);}
+  .flow{background:#140f1b; color:#f0e9f6; border-radius:11px; padding:14px 16px; font-size:8.8pt; margin:10px 0;
+    font-family:"SF Mono",ui-monospace,Menlo,monospace; line-height:1.7;}
+  .flow .arrow{color:#ff8fbf;}
+  .tag{display:inline-block; font-size:7.6pt; font-weight:700; padding:2px 7px; border-radius:999px; letter-spacing:.03em;}
+  .v1{background:#e4f7ec; color:#1a7a44;}
+  .v2{background:#fef0d9; color:#9a5a00;}
+  .v3{background:#f0e9fb; color:#6a2bc9;}
+  .grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;}
+  .kpi{border:1px solid var(--line); border-radius:11px; padding:12px; text-align:center; background:#fff;}
+  .kpi .big{font-size:18pt; font-weight:800;}
+  .kpi .lbl{font-size:8pt; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; margin-top:2px;}
+  .avoid{page-break-inside:avoid;}
+  .pb{page-break-before:always;}
+  footer{margin-top:26px; padding-top:12px; border-top:1px solid var(--line); font-size:8pt; color:var(--muted);}
+  a{color:var(--violet); text-decoration:none;}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="kicker">Product Brief · Working Draft</div>
+  <div class="pill">● Placeholder name — not final</div>
+  <h1><span class="grad">Taal</span></h1>
+  <div class="sub">The app that gets your whole wedding party performance-ready — together, on time.</div>
+  <div class="meta">
+    <span><b>Category</b> · Group dance coordination + choreography</span>
+    <span><b>Wedge</b> · South-Asian wedding sangeets</span>
+    <span><b>Status</b> · Pre-build, vision locked</span>
+  </div>
+</div>
+
+<p class="lead"><strong>In one line:</strong> Every sangeet is a mini production — 6 to 10 dances, dozens of people at every skill level, all rehearsing on a deadline. Today that's run on WhatsApp voice notes, YouTube links, and a stressed relative. <strong>Taal is the shared room that turns that chaos into a coordinated show</strong> — and, over time, can help create the choreography itself.</p>
+
+<div class="sec-h"><span class="n">01</span><h2>The problem</h2></div>
+<p>Learning a dance from a video is a <em>solved</em> problem — STEEZY, Dance.io, FWD.dance and a dozen free apps already do slow-mo, mirror, and looping. What is <strong>not</strong> solved is <strong>coordinating a group of mixed-ability people to perform multiple routines by a hard date.</strong></p>
+<p>The person who feels this pain isn't "a learner." It's <strong>the relative who got volunteered to run the family dances</strong> — the accidental choreographer drowning in "can you resend that video?", tracking who's practiced, herding 15 cousins across five apps. Weddings make it acute because they add the two things that make people pay: <strong>a budget and a deadline.</strong></p>
+
+<div class="sec-h"><span class="n">02</span><h2>Market &amp; sizing</h2></div>
+<div class="grid3 avoid">
+  <div class="kpi"><div class="big">2.0M</div><div class="lbl">US weddings / year</div></div>
+  <div class="kpi"><div class="big">$650–1,700</div><div class="lbl">Paid now per sangeet choreo</div></div>
+  <div class="kpi"><div class="big">6–10</div><div class="lbl">Dances per sangeet</div></div>
+</div>
+<p class="muted" style="font-size:8.7pt">Willingness-to-pay is <em>proven</em>, not hypothetical — families already spend four figures on a human choreographer, and sangeets run year-round in the US (not seasonal).</p>
+<table class="avoid">
+  <tr><th>Layer</th><th>Who</th><th>Rough size</th><th>Basis</th></tr>
+  <tr><td><b>TAM</b></td><td>Any US wedding wanting dance help</td><td>$60–150M / yr</td><td>~30–40% of 2M weddings × $100–200</td></tr>
+  <tr><td><b>SAM</b></td><td>S-Asian diaspora sangeets (US/UK/CA/AU)</td><td>$10–40M / yr</td><td>~60–100K weddings × proven spend</td></tr>
+  <tr><td><b>SOM (yr 1–3)</b></td><td>Diaspora organizers we can reach</td><td>$0.2–1.5M / yr</td><td>2K–10K weddings × $50–150</td></tr>
+</table>
+<p class="muted" style="font-size:8.4pt">Estimates are back-of-envelope; exact diaspora wedding counts aren't published. The point holds: the money is already being spent and is fragmented across humans + free apps. We consolidate spend, we don't create demand.</p>
+
+<div class="sec-h"><span class="n">03</span><h2>Competitive landscape</h2></div>
+<table class="avoid">
+  <tr><th>What we could build</th><th>Who already owns it</th><th>Takeaway</th></tr>
+  <tr><td>Slow-mo / mirror / loop practice</td><td>STEEZY (23% share, expanding), free Dance.io, FWD.dance</td><td>Table stakes — never the moat</td></tr>
+  <tr><td>Formation mapping</td><td>Choreographic (established, focused)</td><td>Me-too <em>unless</em> connected to song + practice</td></tr>
+  <tr><td>AI song → routine</td><td>mvnt, Freebeat, Krikey, Viggle</td><td>Unreliable for <em>learnable</em> choreo (see §06)</td></tr>
+  <tr><td><b>Multi-dance wedding coordination</b></td><td><b>Nobody</b></td><td><b>The opening</b></td></tr>
+</table>
+<div class="callout"><b>Strategic call:</b> Do not fight STEEZY at "learn any dance." Win the wedding-coordination wedge they structurally can't serve, then expand.</div>
+
+<div class="sec-h pb"><span class="n">04</span><h2>The core model: Event → Acts</h2></div>
+<p>Everything hangs off one structure. A wedding isn't a dance — it's a <strong>show made of Acts</strong>, and people belong to several at once.</p>
+<div class="flow">
+🎊 EVENT (the wedding)<br>
+&nbsp;&nbsp;├─ Act 1 &nbsp;<span class="arrow">·</span> song <span class="arrow">·</span> cohort <span class="arrow">·</span> roles <span class="arrow">·</span> routine <span class="arrow">·</span> level <span class="arrow">·</span> rehearsals <span class="arrow">·</span> readiness<br>
+&nbsp;&nbsp;├─ Act 2 &nbsp;<span class="arrow">·</span> …<br>
+&nbsp;&nbsp;└─ People belong to <b>multiple</b> Acts (a cousin is in 3+)
+</div>
+<p>Skill level is a property of <strong>the Act</strong>, not the person — because sangeets are organized by <strong>age/relationship cohort</strong> (kids, parents, cousins, friends), each performing its own number at its own level. A realistic lineup:</p>
+<table class="avoid">
+  <tr><th>#</th><th>Act</th><th>Cohort</th><th>Size</th><th>Level</th></tr>
+  <tr><td>1</td><td>Opening</td><td>Bride's college friends</td><td>8</td><td>Advanced</td></tr>
+  <tr><td>2</td><td>Groom's crew</td><td>Groom + brothers</td><td>6</td><td>Intermediate</td></tr>
+  <tr><td>3</td><td>Bride's family</td><td>Aunts, cousins</td><td>12</td><td>Easy–Int.</td></tr>
+  <tr><td>4</td><td>Kids</td><td>Nieces / nephews</td><td>5</td><td>Beginner</td></tr>
+  <tr><td>5</td><td>Parents</td><td>Both sets</td><td>4</td><td>Beginner</td></tr>
+  <tr><td>6</td><td>Cousins mashup</td><td>Mixed cousins</td><td>15</td><td>Hard</td></tr>
+  <tr><td>7</td><td>Couple finale</td><td>Bride + groom (duet)</td><td>2</td><td>Intermediate</td></tr>
+</table>
+<h3>Two special cases the model must handle</h3>
+<div class="cards avoid">
+  <div class="card"><h4>💑 Couple dances</h4><p>An Act with two roles (Partner A / B). Each sees their part highlighted; practice apart with slow-mo, then a "sync together" overlay + connection cues ("hand on 5," "eye contact on 7"). Solves the one-teacher-can't-demo-both problem.</p></div>
+  <div class="card"><h4>🧑‍🦳 Mixed ability</h4><p>Handled by cohort, not per-person engines. Optional "easier variation" toggle on a single hard move is the only escape hatch for a straggler — polish, not a headline feature.</p></div>
+</div>
+
+<div class="sec-h"><span class="n">05</span><h2>v1 — the shared practice room</h2></div>
+<p>Ruthlessly scoped. Multi-Act from day one (a wedding <em>is</em> multiple dances), but only feasible, painkiller features. <span class="tag v1">v1</span></p>
+<table class="avoid">
+  <tr><th>#</th><th>Feature</th><th>Why it's in v1</th></tr>
+  <tr><td>1</td><td>Create an Event — songs, date → auto <b>countdown</b></td><td>The deadline is the engagement engine</td></tr>
+  <tr><td>2</td><td>Add a routine per Act — upload own video or paste YouTube/IG reel, split into sections</td><td>Anchors to <em>their</em> dance, not a generic library</td></tr>
+  <tr><td>3</td><td>Practice tools — slow-mo, mirror, A-B loop</td><td>Table stakes, attached to the real routine</td></tr>
+  <tr><td>4</td><td>Invite crew + roles (bride/groom lead, family, kids)</td><td>The coordination unlock</td></tr>
+  <tr><td>5</td><td>Formation maps per section</td><td>Visual, shareable → free marketing</td></tr>
+  <tr><td>6</td><td>Progress dashboard — who's practiced, who's behind (readiness heatmap across Acts)</td><td>The organizer's painkiller; nobody else does it</td></tr>
+  <tr><td>7</td><td>Pinned questions on a spot in the video</td><td>Lightweight help loop; feeds future "book a human"</td></tr>
+</table>
+
+<div class="sec-h pb"><span class="n">06</span><h2>v2 — the AI choreographer</h2></div>
+<div class="callout"><b>The architecture decision that makes it work:</b> don't build a model that <em>invents</em> dance (today's generative AI produces janky, unlearnable avatars — confirmed by Jan 2026 testing). Build a <b>remix engine over a library of real, human-danced move-clips</b>, each tagged by style, difficulty, body-part, count-length, energy, and decade. Every routine is then guaranteed learnable because every move is real footage.</p></div>
+<table class="avoid">
+  <tr><th>Capability</th><th>How it works as a remix engine</th><th>Phase</th></tr>
+  <tr><td>Don't like it → reset for new choreo</td><td>Re-sequence different clips to the same song</td><td><span class="tag v2">v2</span></td></tr>
+  <tr><td>Pick a step you dislike → swap it</td><td>Replace that move with another fitting the same count + energy</td><td><span class="tag v2">v2</span></td></tr>
+  <tr><td>Add / record your own move</td><td>Capture yourself → insert + save to your library</td><td><span class="tag v3">v2–v3</span></td></tr>
+  <tr><td>Style: Bollywood / fusion / jazz</td><td>Filter/blend library by style tag</td><td><span class="tag v2">v2</span></td></tr>
+  <tr><td>By decade</td><td>Moves tagged by era</td><td><span class="tag v2">v2</span></td></tr>
+  <tr><td>Generate at a target level</td><td>Filter library by difficulty per Act</td><td><span class="tag v2">v2</span></td></tr>
+  <tr><td>Beat counts (5-6-7-8)</td><td>Auto beat-detection maps moves to 8-counts</td><td><span class="tag v2">v2</span></td></tr>
+  <tr><td>Formations + mirroring baked in</td><td>Generated per section; mirror = video flip</td><td><span class="tag v2">v2</span></td></tr>
+</table>
+<h3>Honest caveats (deliberately deferred)</h3>
+<ul>
+  <li><strong>Auto-extract moves from any Insta/YouTube reel</strong> → practicing <em>on</em> an imported reel is v1-easy; reconstructing it into a taught, counted routine needs pose-estimation → <span class="tag v3">v3</span>, imperfect.</li>
+  <li><strong>"AI choreographer as an avatar of me"</strong> → feasible only as a <em>stylized</em> avatar performing library moves via motion-retargeting <span class="tag v3">v3</span>. Photoreal generation of you dancing novel moves is the janky-limbs failure mode — avoid. Best positioned as a <em>shareable marketing / delight</em> layer, since a real dancer demo teaches better anyway.</li>
+</ul>
+
+<div class="sec-h"><span class="n">07</span><h2>Monetization</h2></div>
+<p><strong>Two customers, two models:</strong> families pay <em>once</em>; choreographers pay <em>forever</em>. Invited crew practice <strong>free</strong> — that's the viral top-of-funnel and the guest multiplier (15–30 people per wedding at ~$0 CAC).</p>
+<div class="cards avoid">
+  <div class="card">
+    <h4>A · Families — one-time Event Packs</h4>
+    <p style="margin-bottom:6px">Priced by Act count = the thing that scales the pain.</p>
+    <table style="margin:0">
+      <tr><td>First Dance (1 act)</td><td>$19–29</td></tr>
+      <tr><td>Family (up to 3)</td><td>$49–79</td></tr>
+      <tr><td>Full Wedding (unlimited)</td><td>$99–149</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>B · Choreographers — subscription</h4>
+    <p style="margin-bottom:6px">The retained SaaS revenue.</p>
+    <table style="margin:0">
+      <tr><td>Pro</td><td>~$180 / yr</td></tr>
+      <tr><td>Studio (team)</td><td>$60–100 / mo</td></tr>
+    </table>
+    <p style="margin-top:6px; font-size:8.4pt">A choreographer doing 20 weddings/yr pays this without blinking.</p>
+  </div>
+</div>
+<p><strong>C · Take-rate layer (v2+):</strong> marketplace routine sales (15–30% cut), book-a-human live sessions, music-mashup exports, AI-choreo credits.</p>
+<div class="callout" style="font-size:9pt"><b>Illustrative at modest scale:</b> 5,000 packs × ~$60 ($300K) + 500 Pro subs × ~$180 ($90K) + marketplace (~$100K) ≈ <b>~$500K / yr</b> — scaling with wedding volume and expansion markets.</div>
+
+<div class="sec-h"><span class="n">08</span><h2>Platforms</h2></div>
+<p>Everywhere — but each device does a different job. <strong>One cross-platform codebase</strong> (React Native + Expo w/ web, or Flutter). Don't hand-build three native apps.</p>
+<table class="avoid">
+  <tr><th>Use case</th><th>Best device</th><th>Why</th></tr>
+  <tr><td>Practicing the routine</td><td>Phone (iOS/Android)</td><td>Prop it up &amp; dance; native camera for mirror/record</td></tr>
+  <tr><td>Managing roster / nudging</td><td>Phone or web</td><td>On the go</td></tr>
+  <tr><td>Building formations, planning show</td><td>Tablet / desktop (web)</td><td>Big screen, drag-and-drop</td></tr>
+  <tr><td>Getting invited / previewing</td><td>Web link (any)</td><td>No-install = guest multiplier works</td></tr>
+</table>
+<p><strong>Sequence:</strong> mobile-first for practice → responsive web (PWA) for organizer/choreographer dashboards, invite links, formation editor. Skip native Mac/Windows early — web covers desktop.</p>
+
+<div class="sec-h"><span class="n">09</span><h2>Roadmap &amp; risks</h2></div>
+<div class="cards avoid">
+  <div class="card"><h4><span class="tag v1">v1</span> The Room</h4><p>Event→Acts, practice tools, invites+roles, formations, progress dashboard, pinned Qs. Multi-Act, couple two-role support.</p></div>
+  <div class="card"><h4><span class="tag v2">v2</span> The Choreographer + Production</h4><p>AI remix engine (style/level/regenerate/swap, counts), music mashup, conflict engine, run-sheet/show-flow, rehearsal scheduling, share-to-IG, choreographer CRM + marketplace.</p></div>
+  <div class="card"><h4><span class="tag v3">v3</span> The Magic</h4><p>AI mirror-correct pose feedback, you-avatar (retargeting), auto-extract from reels, highlight reels, skill auto-assessment, costume coordination.</p></div>
+  <div class="card"><h4>⚠ Key risks &amp; mitigations</h4><p><b>One-and-done churn</b> → families pay once, choreographers subscribe + skill progression retains. <b>AI credibility</b> → remix real clips, never generate. <b>"Why not WhatsApp?"</b> → painkiller w/ a deadline clears a low bar.</p></div>
+</div>
+
+<div class="sec-h"><span class="n">10</span><h2>Open decisions</h2></div>
+<ul>
+  <li><strong>Name</strong> — "Taal" is a working placeholder. Shortlist: Taal, Kadam, Karana, Riyaz, Mehfil.</li>
+  <li><strong>Default hero</strong> — lead with the wedding outcome ("whole party ready, on time") vs. the AI magic. Current lean: outcome first, magic as proof.</li>
+  <li><strong>First expansion market</strong> after diaspora sangeets — college S-Asian dance circuit (recurring) vs. Western first-dance (proven).</li>
+  <li><strong>Choreographers: arm or replace?</strong> — likely both, by segment (DIY families vs. pros).</li>
+</ul>
+
+<footer>
+Taal — Product Brief · Working draft, July 2026 · Placeholder name, not final. Market figures are cited estimates for planning, not audited projections.<br>
+Sources: The Wedding Report; US News (wedding cost); Los Sabrosos &amp; WedMeGood (sangeet choreo pricing); Wedly/Vocal (sangeet lineup); The Markup (Jan 2026 AI dance testing); Grand View Research (India wedding services); 33rdSquare/Steezy; Choreographic.
+</footer>
+
+</body>
+</html>
